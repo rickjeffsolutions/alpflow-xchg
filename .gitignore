@@ -1,0 +1,112 @@
+# alpflow-xchg .gitignore
+# started from python template, heavily modified — reza stop deleting lines from this
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+*.egg-link
+.installed.cfg
+lib/
+lib64/
+
+# venv / env stuff
+.env
+.env.*
+.venv
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+# DO NOT commit .env.prod — learned this the hard way (2024-11-03, incident #gl-887)
+
+# secrets — seriously stop committing these
+secrets.py
+secrets.yml
+secrets.json
+config/local_*.py
+*_secret*
+*_credentials*
+*.pem
+*.key
+*.p12
+*.pfx
+# TODO: add vault integration, ask Fatima, blocked since March
+
+# glacier data / market feeds — these are huge
+data/raw/
+data/cache/
+*.parquet
+*.feather
+*.h5
+*.hdf5
+feeds/live/
+snapshots/
+
+# compiled / binary
+*.pyc
+*.pyd
+*.dll
+*.dylib
+*.o
+*.a
+
+# IDE garbage
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 왜 DS_Store가 계속 올라오냐 진짜
+
+# test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# jupyter — не коммитить notebooks с outputs пожалуйста
+.ipynb_checkpoints/
+*.ipynb
+# actually keep the notebooks but strip outputs — TODO CR-2291
+
+# logs
+logs/
+*.log
+log/
+alpflow_*.log
+matching_engine.log
+
+# local config overrides
+local_settings.py
+instance/
+
+# mypy / typing
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# celery
+celerybeat-schedule
+celerybeat.pid
+
+# dist packaging
+*.tar.gz
+*.zip
+MANIFEST
